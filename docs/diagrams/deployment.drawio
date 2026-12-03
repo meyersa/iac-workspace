@@ -1,0 +1,187 @@
+<mxfile host="65bd71144e">
+    <diagram id="FcMfCd-YZrCyreoRjsHm" name="Page-1">
+        <mxGraphModel dx="2036" dy="1159" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;" value="GitHub" vertex="1">
+                    <mxGeometry height="1080" width="145" x="-70" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;" value="iac-oracle" vertex="1">
+                    <mxGeometry height="500" width="820" x="160" y="320" as="geometry"/>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-12" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;verticalAlign=top;align=left;" value="ContainerFile&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(63, 63, 63); background-color: transparent;&quot;&gt;FROM ghcr.io/meyersa/bootc AS apps&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;# Copy over Quadlets&lt;/div&gt;&lt;div&gt;RUN configure-apps.sh&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;FROM apps AS checkout&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;# Verify working order&lt;/div&gt;&lt;div&gt;RUN checkout.sh&amp;nbsp;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;FROM apps as runtime&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;RUN dnf clean&lt;/div&gt;&lt;div&gt;USER ...&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="250" width="450" x="175" y="360" as="geometry"/>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-44" edge="1" parent="1" source="g5uZCTg0B5PRzhB2SgDW-11" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;libavoidRouting=1;" target="g5uZCTg0B5PRzhB2SgDW-3">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="126" y="758"/>
+                            <mxPoint x="126" y="783"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-45" connectable="0" parent="g5uZCTg0B5PRzhB2SgDW-44" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;" value="6. bootc image&lt;div&gt;build from change&lt;/div&gt;" vertex="1">
+                    <mxGeometry relative="1" x="-0.0846" as="geometry">
+                        <mxPoint y="-36" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;" value="applications" vertex="1">
+                    <mxGeometry height="170" width="280" x="175" y="630" as="geometry"/>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-35" edge="1" parent="1" source="g5uZCTg0B5PRzhB2SgDW-3" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;libavoidRouting=1;" target="g5uZCTg0B5PRzhB2SgDW-29">
+                    <mxGeometry relative="1" x="-0.1467" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="-106" y="367.5"/>
+                            <mxPoint x="-106" y="165"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-37" connectable="0" parent="g5uZCTg0B5PRzhB2SgDW-35" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;" value="2. IAC - CI&lt;div&gt;Used for source&lt;/div&gt;&lt;div&gt;of action&lt;/div&gt;" vertex="1">
+                    <mxGeometry relative="1" x="-0.0867" y="2" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-42" edge="1" parent="1" source="g5uZCTg0B5PRzhB2SgDW-3" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;libavoidRouting=1;" target="g5uZCTg0B5PRzhB2SgDW-11">
+                    <mxGeometry relative="1" x="0.2" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="119" y="575"/>
+                            <mxPoint x="119" y="672.5"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-43" connectable="0" parent="g5uZCTg0B5PRzhB2SgDW-42" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;" value="4. Image is written&lt;div&gt;to oracle bootc repo&lt;/div&gt;&lt;div&gt;by hash&lt;/div&gt;" vertex="1">
+                    <mxGeometry relative="1" x="0.1333" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-47" edge="1" parent="1" source="g5uZCTg0B5PRzhB2SgDW-3" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;libavoidRouting=1;" target="g5uZCTg0B5PRzhB2SgDW-29">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="-246" y="783"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-48" connectable="0" parent="g5uZCTg0B5PRzhB2SgDW-47" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;" value="7. bootc build&lt;div&gt;follows the same build process&lt;/div&gt;" vertex="1">
+                    <mxGeometry relative="1" x="0.4082" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Actions" vertex="1">
+                    <mxGeometry height="830" width="120" x="-57.5" y="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Container Registry" vertex="1">
+                    <mxGeometry height="140" width="120" x="-57.5" y="1040" as="geometry"/>
+                </mxCell>
+                <UserObject label="" link="&lt;meta charset=&quot;utf-8&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(236, 236, 236); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;&quot;&gt;quadlet:&amp;nbsp;&lt;/span&gt;&lt;div style=&quot;forced-color-adjust: none; color: rgb(63, 63, 63); scrollbar-color: rgba(168, 169, 170, 0.52) rgb(18, 19, 20); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(236, 236, 236); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;&quot;&gt;image: ghcr.io/meyersa/app-meyersa-v3:latest@sha256:....&lt;/div&gt;&lt;div style=&quot;forced-color-adjust: none; color: rgb(63, 63, 63); scrollbar-color: rgba(168, 169, 170, 0.52) rgb(18, 19, 20); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(236, 236, 236); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;&quot;&gt;port: 80&lt;/div&gt;&lt;div style=&quot;forced-color-adjust: none; color: rgb(63, 63, 63); scrollbar-color: rgba(168, 169, 170, 0.52) rgb(18, 19, 20); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(236, 236, 236); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;&quot;&gt;host: {{ frontend_domain }}&lt;/div&gt;" id="g5uZCTg0B5PRzhB2SgDW-8">
+                    <mxCell parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;align=left;verticalAlign=top;" vertex="1">
+                        <mxGeometry height="100" width="200" x="190" y="665" as="geometry"/>
+                    </mxCell>
+                </UserObject>
+                <UserObject label="" link="&lt;meta charset=&quot;utf-8&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(236, 236, 236); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;&quot;&gt;quadlet:&amp;nbsp;&lt;/span&gt;&lt;div style=&quot;forced-color-adjust: none; color: rgb(63, 63, 63); scrollbar-color: rgba(168, 169, 170, 0.52) rgb(18, 19, 20); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(236, 236, 236); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;&quot;&gt;image: ghcr.io/meyersa/app-meyersa-v3:latest@sha256:....&lt;/div&gt;&lt;div style=&quot;forced-color-adjust: none; color: rgb(63, 63, 63); scrollbar-color: rgba(168, 169, 170, 0.52) rgb(18, 19, 20); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(236, 236, 236); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;&quot;&gt;port: 80&lt;/div&gt;&lt;div style=&quot;forced-color-adjust: none; color: rgb(63, 63, 63); scrollbar-color: rgba(168, 169, 170, 0.52) rgb(18, 19, 20); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(236, 236, 236); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;&quot;&gt;host: {{ frontend_domain }}&lt;/div&gt;" id="g5uZCTg0B5PRzhB2SgDW-9">
+                    <mxCell parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;align=left;verticalAlign=top;" vertex="1">
+                        <mxGeometry height="100" width="200" x="200" y="675" as="geometry"/>
+                    </mxCell>
+                </UserObject>
+                <UserObject label="app-test-py.quadlet&amp;nbsp;&lt;div&gt;image: ghcr.io/meyersa/app-test-py:latest@sha256:....&lt;/div&gt;&lt;div&gt;port: 80&lt;/div&gt;&lt;div&gt;host: test-py.{{ backend_domain }}.com&lt;/div&gt;" link="&lt;meta charset=&quot;utf-8&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(236, 236, 236); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;&quot;&gt;quadlet:&amp;nbsp;&lt;/span&gt;&lt;div style=&quot;forced-color-adjust: none; color: rgb(63, 63, 63); scrollbar-color: rgba(168, 169, 170, 0.52) rgb(18, 19, 20); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(236, 236, 236); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;&quot;&gt;image: ghcr.io/meyersa/app-meyersa-v3:latest@sha256:....&lt;/div&gt;&lt;div style=&quot;forced-color-adjust: none; color: rgb(63, 63, 63); scrollbar-color: rgba(168, 169, 170, 0.52) rgb(18, 19, 20); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(236, 236, 236); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;&quot;&gt;port: 80&lt;/div&gt;&lt;div style=&quot;forced-color-adjust: none; color: rgb(63, 63, 63); scrollbar-color: rgba(168, 169, 170, 0.52) rgb(18, 19, 20); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(236, 236, 236); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;&quot;&gt;host: {{ frontend_domain }}&lt;/div&gt;" id="g5uZCTg0B5PRzhB2SgDW-10">
+                    <mxCell parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;align=left;verticalAlign=top;" vertex="1">
+                        <mxGeometry height="100" width="200" x="215" y="685" as="geometry"/>
+                    </mxCell>
+                </UserObject>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-15" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;" value="monitoring" vertex="1">
+                    <mxGeometry height="170" width="90" x="475" y="630" as="geometry"/>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-19" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;" value="storage" vertex="1">
+                    <mxGeometry height="170" width="90" x="585" y="630" as="geometry"/>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-20" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;" value="ops" vertex="1">
+                    <mxGeometry height="170" width="90" x="695" y="630" as="geometry"/>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-22" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;" value="app-test-py" vertex="1">
+                    <mxGeometry height="180" width="365" x="160" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-34" edge="1" parent="1" source="g5uZCTg0B5PRzhB2SgDW-23" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;libavoidRouting=1;" target="g5uZCTg0B5PRzhB2SgDW-3">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="119" y="175"/>
+                            <mxPoint x="119" y="368"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-36" connectable="0" parent="g5uZCTg0B5PRzhB2SgDW-34" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;" value="1. App Built" vertex="1">
+                    <mxGeometry relative="1" x="0.0948" y="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-23" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;" value=".github/workflows/" vertex="1">
+                    <mxGeometry height="50" width="265" x="175" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-24" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;" value="iac-bootc" vertex="1">
+                    <mxGeometry height="610" width="820" x="160" y="840" as="geometry"/>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-25" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;verticalAlign=top;align=left;" value="ContainerFile&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;FROM fedora@.. as base&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;# Set time, hostname, MOTD, custom commands, add core packages&lt;/div&gt;&lt;div&gt;RUN configure-os.sh&lt;/div&gt;&lt;div&gt;# Add accounts, SSH keys, and groups&amp;nbsp;&lt;/div&gt;&lt;div&gt;RUN configure-access.sh&lt;/div&gt;&lt;div&gt;# Setup firewall rules, crowdsec bouncer&lt;/div&gt;&lt;div&gt;RUN configure-protection.sh&lt;/div&gt;&lt;div&gt;# Setup Podman&lt;/div&gt;&lt;div&gt;RUN configure-podman.sh&lt;/div&gt;&lt;div&gt;#Add Podman, alloy, and vault&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;FROM apps AS checkout&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;# Verify working order&lt;/div&gt;&lt;div&gt;RUN checkout.sh&amp;nbsp;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;FROM apps as runtime&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;RUN dnf clean&lt;/div&gt;&lt;div&gt;USER ...&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="360" width="450" x="175" y="880" as="geometry"/>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-26" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;" value="scripts" vertex="1">
+                    <mxGeometry height="170" width="90" x="175" y="1260" as="geometry"/>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-27" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;" value="ContainerFile" vertex="1">
+                    <mxGeometry height="70" width="90" x="175" y="210" as="geometry"/>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-28" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;" value="src/" vertex="1">
+                    <mxGeometry height="70" width="90" x="290" y="210" as="geometry"/>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-38" edge="1" parent="1" source="g5uZCTg0B5PRzhB2SgDW-29" style="edgeStyle=elbowEdgeStyle;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="g5uZCTg0B5PRzhB2SgDW-3">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="-130" y="480"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-40" connectable="0" parent="g5uZCTg0B5PRzhB2SgDW-38" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;" value="3. Image built, scanned,&lt;div&gt;test, and deployed&lt;/div&gt;" vertex="1">
+                    <mxGeometry relative="1" x="0.5281" y="-2" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-46" edge="1" parent="1" source="g5uZCTg0B5PRzhB2SgDW-29" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="g5uZCTg0B5PRzhB2SgDW-5">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="-130" y="255"/>
+                            <mxPoint x="-130" y="1110"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-49" edge="1" parent="1" source="g5uZCTg0B5PRzhB2SgDW-29" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;libavoidRouting=1;" target="g5uZCTg0B5PRzhB2SgDW-5">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-51" edge="1" parent="1" source="g5uZCTg0B5PRzhB2SgDW-29" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;libavoidRouting=1;" target="g5uZCTg0B5PRzhB2SgDW-50">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="-337" y="765"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-52" connectable="0" parent="g5uZCTg0B5PRzhB2SgDW-51" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;" value="8. Image deployed to host" vertex="1">
+                    <mxGeometry relative="1" x="0.2043" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-29" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;" value="iac-ci" vertex="1">
+                    <mxGeometry height="180" width="365" x="-520" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-30" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;" value="on-push.yml" vertex="1">
+                    <mxGeometry height="70" width="90" x="-500" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-31" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;" value="on-merge.yml" vertex="1">
+                    <mxGeometry height="70" width="90" x="-382.5" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-32" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;" value="auto-merge.yml" vertex="1">
+                    <mxGeometry height="70" width="90" x="-270" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="g5uZCTg0B5PRzhB2SgDW-50" parent="1" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;perimeter=cloudPerimeter;" value="Oracle Host" vertex="1">
+                    <mxGeometry height="180" width="215" x="-580" y="675" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

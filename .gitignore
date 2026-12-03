@@ -1,0 +1,18 @@
+# Local downstream checkouts (not submodules)
+/iac-ansible/
+/iac-ci/
+/iac-cd/
+/iac-github/
+/iac-bootc/
+/app-ivt-py/
+/local/
+/artifacts/
+.env
+.env.*
+!.env.example
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfplan
+__pycache__/
+.DS_Store

@@ -1,0 +1,45 @@
+{
+  "folders": [
+    {
+      "name": "iac-workspace",
+      "path": "."
+    },
+    {
+      "name": "iac-bootc",
+      "path": "iac-bootc"
+    },
+    {
+      "name": "iac-github",
+      "path": "iac-github"
+    },
+    {
+      "name": "iac-ci",
+      "path": "iac-ci"
+    },
+    {
+      "name": "iac-cd",
+      "path": "iac-cd"
+    },
+    {
+      "name": "iac-ansible",
+      "path": "iac-ansible"
+    },
+    {
+      "name": "app-ivt-py",
+      "path": "app-ivt-py"
+    }
+  ],
+  "settings": {
+    "explorer.compactFolders": false,
+    "files.exclude": {
+      "**/.DS_Store": true,
+      "**/__pycache__": true
+    },
+    "search.exclude": {
+      "**/local/**": true,
+      "**/artifacts/**": true,
+      "**/.terraform/**": true,
+      "**/__pycache__/**": true
+    }
+  }
+}

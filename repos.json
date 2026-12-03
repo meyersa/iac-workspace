@@ -1,0 +1,35 @@
+{
+  "repositories": [
+    {
+      "path": "iac-ansible",
+      "remote": "ssh://git@github.com/meyersa/iac-ansible.git",
+      "managed": true
+    },
+    {
+      "path": "iac-ci",
+      "remote": "git@github.com:meyersa/iac-ci.git",
+      "managed": true
+    },
+    {
+      "path": "iac-cd",
+      "remote": "ssh://git@github.com/meyersa/iac-cd.git",
+      "managed": true
+    },
+    {
+      "path": "iac-github",
+      "remote": "git@github.com:meyersa/iac-github.git",
+      "managed": true
+    },
+    {
+      "path": "app-ivt-py",
+      "remote": "git@github.com:meyersa/ip.git",
+      "managed": true
+    },
+    {
+      "path": "iac-bootc",
+      "remote": "git@github.com:meyersa/iac-bootc.git",
+      "managed": false,
+      "note": "Fresh Fedora bootc base under development; intended GitHub repository does not yet exist. Previous experiments preserved in ignored local recovery storage. Enable management after publication."
+    }
+  ]
+}
