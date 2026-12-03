@@ -8,6 +8,7 @@ This repository organizes a fresh replacement of the current infrastructure: one
 - [Deferred wishlist](docs/backlog.md): future status reporting, documentation publishing, Cloudflare protection, SSO and iOS widgets.
 - [Migration plan](docs/plan.md): phases, completion criteria, and unresolved decisions.
 - [Target architecture](docs/architecture.md): proposed boundaries and delivery flow.
+- [Deployment-time configuration](docs/runtime-configuration.md) and [systemd deployment boundary](docs/restricted-deployment.md): runtime inputs, first-boot identities and unit-only deployment access.
 - [Local development](docs/local-development.md): Apple containers on macOS, Podman on Fedora.
 - [Inventory method](docs/inventory/README.md) and [Ansible-derived checklist](docs/inventory/ansible-checklist.md).
 - [Initial decisions](docs/decisions/0001-project-boundaries.md) and [Fedora bootc base choice](docs/decisions/0004-fedora-bootc-base.md).
