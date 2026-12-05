@@ -1,6 +1,6 @@
 # Infrastructure vision
 
-Accepted user direction, 2026-12-02. This describes the replacement, not verified production state. The editable diagrams are [deployment](diagrams/deployment.drawio), [runtime](diagrams/bootc.drawio), and [outside the host](diagrams/outside-the-host.drawio).
+Accepted user direction, 2026-12-02; delivery revised 2026-12-04 in [decision 0008](decisions/0008-host-pull-delivery.md). This describes the replacement, not verified production state. The editable diagrams are [deployment](diagrams/deployment.drawio), [runtime](diagrams/bootc.drawio), and [outside the host](diagrams/outside-the-host.drawio).
 
 ## Boundaries
 
@@ -8,42 +8,40 @@ Accepted user direction, 2026-12-02. This describes the replacement, not verifie
 | --- | --- |
 | This workspace | Planning, documentation, diagrams, inventory and checkout tooling. One local Bash check; no Actions workflow or container build environment. |
 | `iac-bootc` | Reusable Fedora bootc starting point for multiple hosts: universal OS configuration, access policy, protection and runtime prerequisites. No Oracle app-server-specific configuration or workloads. |
-| `iac-oracle` | Oracle app-server image derived from a pinned `iac-bootc` digest; application/service Quadlets, host-role configuration and the Oracle deployment entry point. |
+| `iac-oracle` | Oracle app-server image derived from a pinned `iac-bootc` digest; application/service Quadlets, host-role configuration and the Oracle host update/secret policy. |
 | Application repositories | Application source, test/runtime image targets and published runtime digests. |
 | `iac-ci` | Future home of shared image automation. Establish the new bootc workflow inside `iac-bootc` first, then extract proven behavior here. Existing application CI remains in place. |
 | Terraform repository | GitHub resource ownership first; exact repository/state arrangement follows inventory. Oracle and Cloudflare ownership can follow. |
 
-Alloy and the CrowdSec firewall bouncer are confirmed shared base components; derived host roles supply their endpoints and credentials. Use one personal login plus a separate deployment account, without shared-UID login aliases. Swap policy remains open; see the [Ansible checklist](inventory/ansible-checklist.md).
+Alloy and the CrowdSec firewall bouncer are confirmed shared base components; derived host roles supply their endpoints and credentials. Retain one emergency personal login without shared-UID aliases. The existing separate deployment account belongs to the previous push implementation and needs review for removal or manual-only use. Swap policy remains open; see the [Ansible checklist](inventory/ansible-checklist.md).
 
 Other hosts exist and can reuse `iac-bootc`. The consolidation target is one Oracle production app server, not removal of all other hosts. Determine whether a setting is universal or host-role-specific before putting it in the base; do not assume every service drawn on the Oracle host belongs in the base.
 
 ## Release behavior
 
-1. An application PR builds the test target and runs tests and scans. Eligible patch PRs merge automatically after required checks pass; broader update classes need an explicit policy. The owner can also push directly to `main`.
-2. Application `main` builds and publishes the runtime image, verifies/scans that actual runtime image, and opens or updates an `iac-oracle` PR with its immutable image digest.
-3. `iac-bootc` PRs similarly build/test/scan and auto-merge when eligible. Base `main` publishes a verified base digest and opens or updates an `iac-oracle` PR. Base publication does not directly deploy hosts.
-4. `iac-oracle` PRs build the test target, scan, and test the complete deployable stack, including booted-VM validation. Successful automated PRs wait for the maintenance window before merging.
-5. `iac-oracle/main` triggers an Actions release workflow. It obtains the deployable runtime image, verifies/scans/tests the exact image to be deployed, then invokes Ansible in Actions to populate runtime secrets, apply the bootc digest, reboot as needed and check health. Reuse a tested artifact only when its source tree and inputs match; otherwise rebuild and retest. Test-stage success alone does not validate a distinct runtime artifact.
+1. Application, `iac-bootc` and `iac-oracle` PRs use the same pipeline contract: explicitly build/run the test image target and required scans. Eligible successful PRs may merge immediately. Bootc repositories add booted-VM checks; Oracle validates the complete deployable stack.
+2. Every push to `main` builds and publishes a runtime artifact to GHCR. Verify/test/scan that actual digest before promoting it to a consumable release channel. A sibling test stage passing does not establish runtime success. Reuse artifacts only when source and build inputs match exactly.
+3. Application/base releases open or update Oracle PRs with immutable digests. Oracle derives from the pinned base and embeds pinned workload references. No independently floating workload updates bypass the integrated host release.
+4. Each host checks the promoted channel on a host-owned timer, resolves a candidate digest and validates its trust/eligibility. Inside its activation window it prepares compatible runtime secrets, stages/applies the exact digest, reboots as needed and checks the booted digest and service health. Actions does not push routine deployments through Ansible or SSH.
+5. Hosts may post rollout feedback to GitHub with attempted/active digest, source revision and health/rollback outcome. A successful build is distinct from a successful deployment. Durable local records and retries preserve feedback across reboots/outages; the reporting API and scoped authentication remain to be selected.
 
-Use a scoped GitHub App installation token for cross-repository PRs and automated merges so the workflow chain runs without manual approval prompts caused by automation credentials. Pin the PR head being merged, serialize Oracle deployment, and leave failed or conflicting PRs unmerged. Required checks apply to the current revision, not an earlier successful commit.
+Use shared workflows in `iac-ci` with repository-specific inputs/tests, extracting the proven base workflow after it works. Use a scoped GitHub App identity for cross-repository PRs and automated merges. Required checks apply to the current PR revision; pin the head selected for merge.
 
-## Maintenance and override
+## Host schedules
 
-The confirmed daily window is **09:00–10:00 UTC**, fixed year-round. This is 04:00–05:00 Detroit time in winter and 05:00–06:00 in summer. Only `iac-oracle` automated merges/deployments wait; application and reusable base PRs need not wait.
+Oracle retains **09:00–10:00 UTC daily**, fixed year-round, for host activation. This is 04:00–05:00 Detroit time in winter and 05:00–06:00 in summer. PR merges and runtime publication in every repository are independent of this window. Other hosts customize their schedules in host-role configuration; prefer systemd timers for boot/reboot integration.
 
-A scheduled Actions workflow in the downstream repository selects eligible passing Oracle PRs during the window. Do not enable unconditional native auto-merge on those PRs outside the window. Recheck actual time before automated merge and before host mutation: Actions schedules can run late. A run that misses the deployment window leaves a recorded pending release for the next window; the scheduler must retry pending releases even when their PR already merged. Define a deployment time budget so new routine work does not start too close to closing. Finish recovery if an already-started deployment fails rather than abandoning the host at the cutoff.
+Recheck actual time before host mutation, including after timer catch-up, downloads and validation. Work that misses the window waits for the next eligible interval. Define a start budget and serialize updates; finish recovery after a failed activation even if the window closes. Owner pushes to `main` follow the same validation/publication contract and do not implicitly bypass host schedules. An explicit emergency activation mechanism is still to be designed.
 
-An authorized owner push to Oracle `main`, including a deliberate history rewrite, is an immediate-release override of the time restriction. It still runs runtime validation before Ansible. Force-pushing is not required for this override; an ordinary push is enough. Distinguish this trusted owner action from the automation bot's scheduled merges. No mandatory manual production approval is part of the default flow.
+A mutable release channel enables discovery; the updater records and applies immutable digests. Define authenticated promotion metadata, release ordering, freshness checks, retry/backoff and failed-digest quarantine. A permanently digest-pinned bootc origin cannot discover future digests by itself; choose a verified resolver or equivalent validated tracking policy. Coordinate or disable any distribution-provided updater so only one mechanism activates releases.
 
 ## Secrets
 
-Oracle Secrets/Vault is the source of truth. Oracle access credentials are supplied through GitHub Actions secrets. Ansible runs in Actions and orchestrates runtime-input refresh at each deployment. Usernames and authorized public keys also arrive at provisioning/deployment, not during image build. The deployment account may start the [root-owned systemd deployment unit](restricted-deployment.md) through narrowly scoped polkit; it has no sudo, direct privileged bootc, general root Ansible execution or personal-account administration. The personal account is emergency break-glass access with separate keys. Initial provisioning seeds a root-owned host-only bundle for the first-boot bootstrap service, avoiding a dependency on an initial SSH session. Controller private keys never enter that host bundle.
+Oracle Secrets/Vault remains the source of truth. Routine host-side retrieval and materialization replaces runner-side Ansible injection. Evaluate OCI instance identity for the Oracle host and define scoped authorization, first-boot access, registry authentication and credential rotation. Other hosts need their own explicitly chosen authentication path. No additional vault daemon or external service is selected.
 
-The outside-host diagram explicitly permits the simple first implementation: the Actions runner retrieves the OCI secret bundle, Ansible validates/maps its contents and uses the planned restricted host interface to create or update permitted Podman secrets over SSH, then recreates affected containers or reboots as appropriate. Quadlets reference the named Podman secrets as environment variables. Keep values out of image layers, Git, artifacts and logs; use Ansible `no_log` for sensitive operations. Test PRs with isolated test secrets, not production credentials.
+Image-owned helpers validate the bundle schema and map fields to named Podman secrets and each consuming environment variable. Define missing/removal behavior, rootful/rootless ownership, recreation on rotation and separate host-service credential files. Prepare inputs needed by the new boot before activation and retain compatible previous versions when rollback requires them. Secret values stay out of images, Git, artifacts, logs and feedback reports.
 
-A JSON bundle does not automatically become multiple environment variables: define a schema mapping bundle fields to named Podman secrets and each consuming variable. Also define missing-field behavior, replacement/removal behavior, and how host systemd services consume credentials separately from container secrets. Capture secret version and compatibility when a rollback needs older application settings.
-
-A host-side OCI retrieval helper remains an option if it materially helps later. No separate vault-style daemon or custom provider is required for the initial design. In the runner-fetch approach, long-lived OCI access credentials need not be installed on the host. Podman secrets and application data are explicit mutable state outside the bootc image; the Ansible account does not make the entire host filesystem read-only.
+Usernames and authorized public keys remain provisioning inputs. Seed the root-owned host-only bundle before first boot; controller private keys never enter it. Keep separate emergency keys. The existing restricted SSH deployment account/unit is previous implementation pending removal or explicit manual-only retention; the root-owned timer/updater is the routine target. See [the boundary](restricted-deployment.md) and [runtime configuration](runtime-configuration.md).
 
 ## First release and recovery
 
@@ -60,8 +58,8 @@ Regular Podman volume backups, including MongoDB-consistent backups and restore 
 - Oracle shape/architecture, capacity, boot/install path, SSH identity and console recovery.
 - Which settings are truly universal across other hosts (hostname, time zone, public keys, protection and telemetry defaults need deliberate classification)?
 - Whether User Gateway/API Gateway are conceptual Traefik entrypoints or separate products; DNS proxying, TLS termination and access policy on 8080/8443.
-- Secret bundle schema, required names, rootful/rootless Podman ownership, rotation and host-service credentials.
-- GitHub App setup, required-check rules, scan thresholds, update classes eligible for auto-merge and exact release/retry bookkeeping.
+- Host OCI authentication/bootstrap, secret bundle schema, Podman ownership, rotation and host-service credentials.
+- GitHub App setup, required checks/scans, eligible update classes, release promotion/trust, per-host timers, retry/recovery bookkeeping and scoped rollout feedback.
 - Terraform state/backend ownership; current deployment/service evidence and complete service list.
 
 These are investigation and implementation choices; the overall vision is established.

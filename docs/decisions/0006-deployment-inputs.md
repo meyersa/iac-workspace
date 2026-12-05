@@ -2,6 +2,8 @@
 
 Date: 2026-12-02. Status: accepted user choices; interface design and first base implementation slice in progress.
 
+Delivery update, 2026-12-04: [decision 0008](0008-host-pull-delivery.md) supersedes push rollout, runner-side secret injection, Oracle merge timing and owner-push activation overrides below. Retained bootstrap/security and first-release constraints still apply. Implementation evidence below describes the previous interface.
+
 Supply personal/deployment usernames and authorized public keys at deployment from the host-role secret bundle. Do not embed those values in the base. Secret-dependent host/service configuration also belongs in deployment/runtime state, coordinated around bootc staging and activation by Actions/Ansible.
 
 Design a restricted deployment interface before adding sudo delegation. The routine account is not granted passwordless general root access. Initial bootstrap/identity administration remains separate so routine deployment credentials cannot elevate themselves by rewriting the personal admin account or sudoers. The [interface design](../restricted-deployment.md) is a proposal, not installed functionality; exact implementation and personal-admin policy remain pending.

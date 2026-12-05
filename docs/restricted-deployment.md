@@ -1,8 +1,14 @@
-# Systemd deployment and bootstrap boundary
+# Host update and bootstrap boundary
 
 Date: 2026-12-02. The user selected root-owned systemd units instead of granting direct sudo access to a deployment helper or bootc. Source implementation is in `iac-bootc`; production delegation/boot behavior still needs VM validation.
 
-## Selected model
+## Current target: host-owned updates
+
+[Decision 0008](decisions/0008-host-pull-delivery.md), accepted 2026-12-04, replaces routine SSH/Ansible push with a root-owned systemd timer/updater. The image owns executable code, trust rules and permitted release sources; per-host configuration selects the schedule. The updater resolves a promoted channel to a digest, validates eligibility, retrieves compatible Vault inputs locally, stages/activates within the host window and verifies booted state/health after reboot. Oracle keeps 09:00–10:00 UTC; merges/publication are independent. Persist pending/failed/active digest state and optional GitHub feedback across reboot.
+
+Keep first-boot host-only input seeding and separate emergency keys. The existing deployment SSH identity, inbox and polkit start rule below describe the previous local implementation; review removal or deliberate manual-only retention in downstream work. Do not assume they are needed for polling. Keep apply disabled until the full host authentication, release verification, secret activation and recovery path passes VM validation.
+
+## Previous implemented model
 
 ```mermaid
 flowchart LR
@@ -36,10 +42,10 @@ The root service uses a fixed executable/arguments and reads a fixed inbox path.
 
 An approved image can contain privileged code, so trusted publishing/signature policy is part of the boundary. A restricted systemd start permission alone would not make arbitrary image inputs safe.
 
-## Remaining release integration
+## Previous interface and remaining integration
 
-OS staging/apply is implemented behind the closed-by-default policy. OCI retrieval and initial disk seeding, signing configuration, workload-secret/host-credential materialization, maintenance-window enforcement with authenticated owner-trigger handling, post-reboot verification and rollback orchestration are not yet wired together. Keep apply disabled until these are ready. A reboot can interrupt the systemd job; recorded intent and a new reviewed retry request are not substitutes for checking the actual booted digest.
+OS staging/apply is implemented behind the closed-by-default policy. OCI retrieval and initial disk seeding, signing configuration, workload-secret/host-credential materialization, host schedule enforcement, post-reboot verification and rollback orchestration are not yet wired together. Keep apply disabled until these are ready. A reboot can interrupt the systemd job; recorded intent and a new reviewed retry request are not substitutes for checking the actual booted digest.
 
-Normal deploy requests cannot change bootstrap identities or write arbitrary service configuration. Future secret updates need a constrained per-role schema and compatible activation/rollback behavior; do not extend the request into a generic root file writer. This does not reinstate host-side Ansible Pull: Actions remains the orchestrator and the unit is the narrow privileged host operation.
+Normal deploy requests cannot change bootstrap identities or write arbitrary service configuration. Future secret updates need a constrained per-role schema and compatible activation/rollback behavior; do not extend the request into a generic root file writer. The new routine path is image polling through a root-owned service, rather than fetching and running Ansible playbooks. Actions publishes validated artifacts; the host owns activation.
 
 See [runtime configuration](runtime-configuration.md), [the base checklist](inventory/ansible-checklist.md) and [the bootstrap decision](decisions/0007-systemd-bootstrap.md).

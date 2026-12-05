@@ -2,6 +2,8 @@
 
 Date: 2026-12-02. Status: accepted user direction; implemented source and tests, production boot/provisioning verification pending. Supersedes direct sudo delegation proposals in decision 0006.
 
+Delivery update, 2026-12-04: [decision 0008](0008-host-pull-delivery.md) supersedes push rollout, runner-side secret injection, Oracle merge timing and owner-push activation overrides below. Retained bootstrap/security and first-release constraints still apply. Implementation evidence below describes the previous interface.
+
 Use root-owned `iac-bootstrap.service` for initial identities and root-owned `iac-deploy.service` for routine image requests. The deployment account may start the latter exact unit through polkit. It has no direct root bootc or sudo access and cannot manage other units. The owner account is emergency break-glass administration, with separate SSH keys and root-capable sudo, not the release credential.
 
 Initial usernames/public keys come from a host-only bundle provisioned root-owned in persistent storage before first boot. The Oracle envelope separates `host` from `controller`; a private deployment SSH key belongs only in `controller` for Actions. Break-glass private keys are kept separately. The bootstrap rejects key reuse across identities and does not reapply identities on ordinary boots.

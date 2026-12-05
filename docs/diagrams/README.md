@@ -1,6 +1,6 @@
 # Architecture mockups
 
-User-authored target design drafts, reviewed on 2026-12-02. The original files were moved here without content changes. Open and save them in draw.io; these are editable sources, not evidence of current production state.
+User-authored target design drafts, reviewed on 2026-12-02. The original files were moved here without content changes. Delivery policy changed on 2026-12-04; these source drafts still show parts of the previous SSH/Ansible path. Use the updated [architecture](../architecture.md) and [decision 0008](../decisions/0008-host-pull-delivery.md) for the current delivery flow until the drafts are redrawn. Open and save them in draw.io; these are editable sources, not evidence of current production state.
 
 - [deployment.drawio](deployment.drawio): repositories, image derivation, shared workflows, registry and host delivery.
 - [bootc.drawio](bootc.drawio): proposed workload groups, ingress, monitoring, storage and host services.
@@ -12,13 +12,21 @@ Application repositories build their own container images through GitHub Actions
 
 The runtime draft groups application containers, Grafana/Loki/Mimir/CrowdSec, MongoDB, Traefik and ddclient as Podman Quadlets. Alloy and the firewall bouncer run as host systemd services. Web ingress reaches Traefik, which routes to application and monitoring endpoints. The exact meanings of the other arrows still need labels.
 
+## Displaying diagrams on GitHub
+
+GitHub Markdown can display exported SVG or PNG images. A link to a `.drawio` XML file opens the source rather than rendering an inline diagram. Mermaid code blocks render separately because GitHub supports that syntax.
+
+In draw.io, open a source and choose **File > Export as > SVG** (or PNG). Select **Include a copy of my diagram** to keep the export editable. Save an adjacent `deployment.drawio.svg`, then embed it in Markdown as `<img src="deployment.drawio.svg" alt="Deployment diagram">` and retain the `.drawio` source link. Refresh the export whenever its source changes; an exported image does not update itself. For complex HTML labels, check the actual GitHub preview and use PNG if SVG text rendering is incomplete.
+
+The example above is an export convention, not an existing file: this repository currently contains editable XML sources and Mermaid views, without exported previews. Export locally rather than adding a workspace Actions workflow. See [draw.io's GitHub Markdown instructions](https://www.drawio.com/docs/integrations/github/diagrams-in-github-markdown/).
+
 ## Confirmed direction and remaining detail
 
-The [accepted vision](../vision.md) records the user's clarification: reusable universal base in `iac-bootc`, Oracle role in `iac-oracle`, automatic app/base releases opening digest-update PRs, Oracle-only maintenance merging/deployment at **09:00–10:00 UTC daily**, and Ansible image application on Oracle main. Authorized owner pushes override timing while keeping validation. Include all services initially; data loss and extended downtime are accepted and backups are deferred.
+The [accepted vision](../vision.md) now uses shared PR-test/main-runtime-publish pipelines for applications and bootc repositories. All eligible PRs may merge after checks pass. Each host polls validated releases and activates on its own timer; Oracle retains **09:00–10:00 UTC daily**. App/base releases still open pinned Oracle integration PRs. Routine SSH/Ansible deployment and runner-side secret injection are superseded by host-owned update and Vault-input helpers. Host rollout feedback to GitHub remains separate from build success.
 
-The outside-host diagram resolves several earlier gaps: Actions reaches the host by SSH and retrieves Oracle Secrets, Ansible fills Podman secrets, public/user traffic uses 80/443, other systems use 8080/8443, and UptimeRobot is independent. A backup service and Cloudflare R2 are drawn for future Podman volume backups. These are design declarations, not live observations.
+The outside-host draft's Actions-to-SSH and runner-secret arrows describe the previous design. Public/user traffic on 80/443, other-system traffic on 8080/8443, independent UptimeRobot checks and future R2 volume backups remain design declarations, not live observations. Include every service initially; data loss and extended downtime are accepted and backups are deferred.
 
-Remaining details include gateway meaning and TLS/source restrictions, SSH/console recovery, secret bundle schema and host-service credentials, GitHub App/check/merge rules, runtime-artifact validation and retry bookkeeping, and the complete capacity-tested service inventory. Backups and data migration are not first-release blockers.
+Remaining details include redrawing/exporting these drafts, gateway meaning and TLS/source restrictions, emergency SSH/console recovery, host OCI authentication and secret schema, GitHub App/check rules, release promotion/discovery, timer/retry/reporting contracts and capacity-tested service inventory.
 
 ## Build sketch details
 

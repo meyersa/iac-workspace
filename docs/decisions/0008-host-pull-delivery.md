@@ -1,0 +1,19 @@
+# 0008: Shared image pipelines and host-scheduled updates
+
+Date: 2026-12-04. Status: accepted user direction; implementation pending.
+
+Application, reusable base and derived bootc repositories use the same pipeline contract: PRs explicitly build/run the test target and required scans; pushes to `main` build and publish the runtime artifact to GHCR. Validate the actual runtime digest before promoting it for consumption. Shared automation belongs in `iac-ci`, with repository-specific tests and booted-VM gates for bootc images. Establish proven behavior in `iac-bootc` before extraction.
+
+Eligible PRs in all repositories, including `iac-oracle`, may merge when required checks pass. App/base publication still opens digest-update Oracle PRs. Oracle embeds pinned workload and base digests in its complete host image. Publishing a base or application image does not bypass that integration step.
+
+GitHub Actions builds, tests and promotes images; hosts initiate routine deployment. Remove automatic SSH/Ansible rollout and runner-side runtime-secret injection from the target design. A root-owned host updater checks a promoted release channel repeatedly on its own systemd timer, resolves it to an immutable digest, validates trust and release eligibility, obtains compatible runtime secrets, stages/activates the image, and verifies the booted digest and health. Per-host schedules belong to host-role configuration. Oracle retains **09:00–10:00 UTC daily** for activation; its PR merges and image publication are independent of that window. Direct owner pushes publish normally and no longer force hosts to activate outside their schedule.
+
+A discovery channel may move; each selected and applied image is recorded by digest. Publish/promote that channel only after exact-runtime validation. Define ordering, stale-release rejection, locking, retries, failed-digest quarantine and post-reboot recovery before enabling updates. A bootc origin permanently pinned to a digest cannot discover later releases on its own: choose a verified channel-to-digest resolver or an equivalently validated bootc tracking policy. Do not introduce independently floating workload updates alongside the pinned Oracle image.
+
+Oracle Secrets/Vault remains authoritative. Host-side retrieval now needs scoped OCI authorization, registry credentials where necessary, initial provisioning and credential rotation. Prefer evaluating OCI instance identity for Oracle rather than assuming Actions credentials can be copied to hosts; authentication for other hosts remains open. Image-owned helpers map validated bundle fields to Podman secrets and host-service credentials. No production secrets enter images, Git, build artifacts or reports.
+
+Hosts may report attempted/active digest, source revision, secret version identifier, health and failure/rollback outcome back to GitHub. Keep build/test status separate from observed rollout status. Choose a scoped reporting credential and GitHub status/deployment API during implementation. Reporting retries must survive reboot and GitHub outages without interrupting host recovery. This feedback does not require the deferred public status website.
+
+This supersedes the push deployment, fixed Oracle merge window, owner-push timing override and runner-side secret injection in decisions 0003, 0006 and 0007. Preserve first-boot identity separation and root-owned privileged boundaries. The existing deployment SSH account/request interface is previous implementation, not a prerequisite for routine pull updates; decide its removal or explicit manual-only use in downstream work. No downstream code or live host is changed by this decision.
+
+References: [bootc update service and companion timer](https://bootc.dev/bootc/man/bootc-fetch-apply-updates.service.5.html), [accepted vision](../vision.md), [runtime inputs](../runtime-configuration.md).

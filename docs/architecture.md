@@ -1,28 +1,27 @@
 # Target architecture
 
-Date: 2026-12-02. This is the accepted replacement direction, not verified deployed state. See [the vision](vision.md) for policy and [the plan](plan.md) for sequencing.
+Date: 2026-12-04. This is the accepted replacement direction, not verified deployed state. See [the vision](vision.md) for policy and [the plan](plan.md) for sequencing.
 
-The editable [deployment](diagrams/deployment.drawio), [runtime](diagrams/bootc.drawio) and [outside-host](diagrams/outside-the-host.drawio) diagrams describe complementary views. `iac-bootc` owns universal host settings for reuse across other hosts; `iac-oracle` owns the Oracle app-server image and workloads; `iac-ci` supplies shared workflows. The steady-state consolidation target is one Oracle app server. Other hosts and temporary test VMs are compatible with that target.
+The editable [deployment](diagrams/deployment.drawio), [runtime](diagrams/bootc.drawio) and [outside-host](diagrams/outside-the-host.drawio) diagrams are earlier drafts of complementary views; their SSH/Ansible delivery arrows are superseded by the flow below. See [diagram rendering and revision notes](diagrams/README.md). `iac-bootc` owns universal host settings for reuse across other hosts; `iac-oracle` owns the Oracle app-server image and workloads; `iac-ci` supplies shared workflows. The steady-state consolidation target is one Oracle app server. Other hosts and temporary test VMs are compatible with that target.
 
 ```mermaid
 flowchart LR
-  App[Application main: publish verified runtime digest] --> PR[Digest-update PR in iac-oracle]
-  Base[iac-bootc main: publish verified universal base digest] --> PR
-  Shared[iac-ci shared workflows] -.-> App
+  App[App main: validate and publish runtime digest] --> PR[Digest-update Oracle PR]
+  Base[Base main: validate and publish runtime digest] --> PR
+  Shared[iac-ci shared PR-test / main-publish workflows] -.-> App
   Shared -.-> Base
   Shared -.-> Test
-  PR --> Test[Build test target, scan, validate full stack in VM]
-  Test --> Window[Scheduled merge: 09:00–10:00 UTC]
-  Window --> Main[iac-oracle main]
-  Owner[Authorized owner direct push: timing override] --> Main
-  Main --> Runtime[Build or reuse exact matching runtime artifact and validate]
-  Runtime --> Ansible[Actions: time/freshness gate and Ansible deployment]
-  Runtime --> GHCR[GHCR: immutable image digest]
-  GHCR --> Host[Oracle Fedora bootc host]
-  Ansible -->|SSH: secrets, bootc apply, reboot and health| Host
+  PR --> Test[Oracle PR: test target, scan, full-stack VM checks]
+  Test --> Main[Merge when checks pass]
+  Main --> Runtime[Oracle main: build and validate exact runtime digest]
+  Runtime --> GHCR[GHCR: promoted release channel and immutable digest]
+  Timer[Host-specific systemd timer] --> Updater[Root-owned host updater]
+  GHCR -->|Host polls and resolves digest| Updater
+  Updater -->|Window, trust and freshness gates| Host[Stage, activate, reboot and verify]
+  Host -.-> Feedback[GitHub rollout feedback]
 ```
 
-Only Oracle automated merges/deployments wait for the window; app/base PRs can merge after passing checks. A delayed automatic release waits until the next window, with pending deployment recorded even if its PR already merged. Owner pushes to Oracle main override timing but still validate the runtime artifact. No production approval requirement is imposed by default.
+Every repository uses the same pipeline contract with appropriate tests. Oracle host activation retains 09:00–10:00 UTC; merges and publication do not wait. Other hosts select their own schedules. Direct owner pushes publish validated images without changing those schedules. Application/base updates still pass through pinned Oracle integration PRs.
 
 ```mermaid
 flowchart LR
@@ -39,21 +38,21 @@ flowchart LR
     Services[Host systemd: Alloy and firewall bouncer]
     Firewall -.-> Traefik
   end
-  Actions[GitHub Actions and Ansible] -->|SSH| OracleHost
-  Vault[Oracle Secrets/Vault] -->|Bundle retrieved by runner| Actions
-  Actions -->|Populate at deployment| Secrets
+  Vault[Oracle Secrets/Vault] -->|Host retrieves and validates| Inputs[Host input materializer]
+  Inputs --> Secrets
+  Inputs --> Services
   Uptime[UptimeRobot] --> Web
   Volumes -.->|Future consistent backups| R2[Cloudflare R2]
 ```
 
-The gateway names and ports come from the user's outside-host draft; they do not yet establish separate gateway products or a final exposure policy. Decide TLS termination, DNS proxying, firewall source restrictions and telemetry/security connections before implementation. An SSH Ansible account does not imply the rest of the host is entirely read-only: persistent state remains deliberately writable.
+The gateway names and ports come from the user's outside-host draft; they do not yet establish separate gateway products or a final exposure policy. Decide TLS termination, DNS proxying, firewall source restrictions and telemetry/security connections before implementation. Persistent state remains deliberately writable; host-driven updates do not make credentials or application data image-owned.
 
 ## Configuration ownership
 
 | Universal base (`iac-bootc`) | Oracle role (`iac-oracle`) | Mutable or external inputs |
 | --- | --- | --- |
 | Universal OS/access/protection defaults and Podman prerequisites | Applications, monitoring/storage/operations Quadlets and role configuration | Host identity/network/bootstrap, OCI resources, runtime secrets and registry auth |
-| Shared host-service prerequisites where genuinely universal | Host-specific service configuration and Oracle deployment/secret mapping | Podman volumes, secret store, DNS, GitHub and UptimeRobot configuration |
+| Shared host-service prerequisites where genuinely universal | Host-specific service configuration and Oracle updater/schedule/secret mapping | Podman volumes, secret store, DNS, GitHub and UptimeRobot configuration |
 
 Prefer image-owned Quadlets under `/usr/share/containers/systemd/`; avoid mutable copies shadowing defaults. Choose persistent versus transient `/etc` after testing identity and secrets. `/var` persists across OS deployments; rollback does not restore database contents. For the first release, complete data loss and extended downtime are accepted. Cloudflare R2 volume backups are future work, not a cutover gate.
 
@@ -61,6 +60,6 @@ Prefer image-owned Quadlets under `/usr/share/containers/systemd/`; avoid mutabl
 
 - [bootc filesystem semantics](https://bootc.dev/bootc/bootc-filesystem.7.html).
 - [Podman Quadlets and secret references](https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html).
-- [GitHub scheduled events and timing limits](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+- [bootc automatic update service and companion timer](https://bootc.dev/bootc/man/bootc-fetch-apply-updates.service.5.html).
 
 Provider relationships above are target design. Keep evidence-backed current-state diagrams separate under `docs/inventory/`.
