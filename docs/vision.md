@@ -1,6 +1,8 @@
 # Infrastructure vision
 
-Accepted user direction, 2026-12-02; delivery revised 2026-12-04 in [decision 0008](decisions/0008-host-pull-delivery.md). This describes the replacement, not verified production state. The editable diagrams are [deployment](diagrams/deployment.drawio), [runtime](diagrams/bootc.drawio), and [outside the host](diagrams/outside-the-host.drawio).
+Accepted user direction, 2026-12-02; delivery revised 2026-12-04 in [decision 0008](decisions/0008-host-pull-delivery.md). This describes the replacement, not verified production state. The editable workspace diagrams cover [deployment](diagrams/deployment.drawio) and [outside the host](diagrams/outside-the-host.drawio). The Oracle runtime draft lives in `iac-oracle/docs/diagrams/runtime.drawio`.
+
+See [Oracle workload ownership](decisions/0009-oracle-workload-ownership.md) and [Oracle runtime inputs and validation](decisions/0010-oracle-runtime-validation.md) for the role-specific requirements.
 
 ## Boundaries
 

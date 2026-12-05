@@ -6,6 +6,7 @@
     "iac-github": true,
     "app-ivt-py": true,
     "iac-bootc": true,
+    "iac-oracle": true,
     "local": true,
     "artifacts": true,
     "**/.DS_Store": true,

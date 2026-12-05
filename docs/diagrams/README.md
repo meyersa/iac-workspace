@@ -3,12 +3,12 @@
 User-authored target design drafts, reviewed on 2026-12-02. The original files were moved here without content changes. Delivery policy changed on 2026-12-04; these source drafts still show parts of the previous SSH/Ansible path. Use the updated [architecture](../architecture.md) and [decision 0008](../decisions/0008-host-pull-delivery.md) for the current delivery flow until the drafts are redrawn. Open and save them in draw.io; these are editable sources, not evidence of current production state.
 
 - [deployment.drawio](deployment.drawio): repositories, image derivation, shared workflows, registry and host delivery.
-- [bootc.drawio](bootc.drawio): proposed workload groups, ingress, monitoring, storage and host services.
+- The Oracle runtime draft is in `iac-oracle/docs/diagrams/runtime.drawio`. It covers workload groups, ingress, monitoring, storage and host services.
 - [outside-the-host.drawio](outside-the-host.drawio): DNS/gateway ingress, Actions over SSH, Oracle Secrets, Podman state, UptimeRobot and future R2 backups.
 
 ## Reading of the design
 
-Application repositories build their own container images through GitHub Actions using shared automation in `iac-ci`. The resulting application digests are recorded in workload definitions in `iac-oracle`. That repository derives a host image from the reusable `iac-bootc` base and builds the deployable image for the Oracle host. GHCR stores the images. The user has confirmed this repository split. No `iac-oracle` repository has been created during documentation setup.
+Application repositories build their own container images through GitHub Actions using shared automation in `iac-ci`. The resulting application digests are recorded in workload definitions in `iac-oracle`. That repository derives a host image from the reusable `iac-bootc` base and builds the deployable image for the Oracle host. GHCR stores the images. The user has confirmed this repository split. The Oracle repository is currently scaffolded locally.
 
 The runtime draft groups application containers, Grafana/Loki/Mimir/CrowdSec, MongoDB, Traefik and ddclient as Podman Quadlets. Alloy and the firewall bouncer run as host systemd services. Web ingress reaches Traefik, which routes to application and monitoring endpoints. The exact meanings of the other arrows still need labels.
 

@@ -29,6 +29,12 @@
       "path": "iac-bootc",
       "remote": "https://github.com/meyersa/iac-bootc.git",
       "managed": true
+    },
+    {
+      "path": "iac-oracle",
+      "remote": "https://github.com/meyersa/iac-oracle.git",
+      "managed": false,
+      "note": "Local Oracle Quadlet scaffold. Enable checkout management after publication."
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 Date: 2026-12-04. This is the accepted replacement direction, not verified deployed state. See [the vision](vision.md) for policy and [the plan](plan.md) for sequencing.
 
-The editable [deployment](diagrams/deployment.drawio), [runtime](diagrams/bootc.drawio) and [outside-host](diagrams/outside-the-host.drawio) diagrams are earlier drafts of complementary views; their SSH/Ansible delivery arrows are superseded by the flow below. See [diagram rendering and revision notes](diagrams/README.md). `iac-bootc` owns universal host settings for reuse across other hosts; `iac-oracle` owns the Oracle app-server image and workloads; `iac-ci` supplies shared workflows. The steady-state consolidation target is one Oracle app server. Other hosts and temporary test VMs are compatible with that target.
+The editable [deployment](diagrams/deployment.drawio) and [outside-host](diagrams/outside-the-host.drawio) diagrams are earlier drafts of complementary views. The Oracle runtime draft lives in `iac-oracle/docs/diagrams/runtime.drawio`; their SSH/Ansible delivery arrows are superseded by the flow below. See [diagram rendering and revision notes](diagrams/README.md). `iac-bootc` owns universal host settings for reuse across other hosts; `iac-oracle` owns the Oracle app-server image and workloads; `iac-ci` supplies shared workflows. The steady-state consolidation target is one Oracle app server. Other hosts and temporary test VMs are compatible with that target.
 
 ```mermaid
 flowchart LR

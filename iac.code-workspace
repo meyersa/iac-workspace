@@ -9,6 +9,10 @@
       "path": "iac-bootc"
     },
     {
+      "name": "iac-oracle",
+      "path": "iac-oracle"
+    },
+    {
       "name": "iac-github",
       "path": "iac-github"
     },
@@ -33,6 +37,7 @@
     "recommendations": [
       "github.vscode-github-actions",
       "hediet.vscode-drawio",
+      "ms-azuretools.vscode-containers",
       "ms-python.python",
       "redhat.ansible",
       "redhat.vscode-yaml"
