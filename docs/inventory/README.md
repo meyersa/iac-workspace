@@ -4,7 +4,7 @@ Status: initial local-source comparison started; full service/live-state invento
 
 Inventory identifies the complete service list and the location of persistent data. All services belong in the first release; preserving existing data is optional under the accepted initial data-loss tolerance. Record old mechanisms as evidence without making them requirements for the new implementation. Universal host settings belong in `iac-bootc` and Oracle-specific workloads belong in `iac-oracle`; legacy automation feature parity is not the goal. See the [vision](../vision.md).
 
-Use `.agents/skills/inventory-infrastructure/SKILL.md`. Begin with `python3 scripts/repos.py --status`. Keep raw or sensitive observations in ignored `local/`; commit only sanitized findings.
+Use `.agents/skills/inventory-infrastructure/SKILL.md`. Begin with `bash scripts/repos.sh --status`. Keep raw or sensitive observations in ignored `local/`; commit only sanitized findings.
 
 For each finding record:
 

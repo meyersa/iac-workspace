@@ -25,8 +25,8 @@ def load_manifest(path):
         seen.add(name)
         if not isinstance(entry["managed"], bool):
             raise ValueError(f"{name}: managed must be boolean")
-        if not re.fullmatch(r"(?:ssh://git@github.com/|git@github.com:)[\w.-]+/[\w.-]+\.git", entry["remote"]):
-            raise ValueError(f"{name}: expected a GitHub SSH remote without credentials")
+        if not re.fullmatch(r"https://github\.com/[\w.-]+/[\w.-]+\.git", entry["remote"]):
+            raise ValueError(f"{name}: expected a GitHub HTTPS remote without credentials")
     return entries
 
 

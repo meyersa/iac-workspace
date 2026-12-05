@@ -29,6 +29,15 @@
       "path": "app-ivt-py"
     }
   ],
+  "extensions": {
+    "recommendations": [
+      "github.vscode-github-actions",
+      "hediet.vscode-drawio",
+      "ms-python.python",
+      "redhat.ansible",
+      "redhat.vscode-yaml"
+    ]
+  },
   "settings": {
     "explorer.compactFolders": false,
     "files.exclude": {

@@ -19,15 +19,15 @@ This repository organizes a fresh replacement of the current infrastructure: one
 
 Open [iac.code-workspace](iac.code-workspace) in VS Code for separate roots for this organizing repository and each downstream repository. The organizing root hides downstream folders and local artifacts through its folder settings, so each repository appears once. Run the checkout script below if any downstream roots are missing.
 
-Requires Git, Python 3, and SSH access to the repositories in `repos.json`.
+Requires Bash, Git, Python 3, and a Git credential helper configured for GitHub OAuth when accessing private repositories.
 
 ```sh
-python3 scripts/repos.py                 # clone missing repos; preserve existing trees
-python3 scripts/repos.py --status        # local metadata only; no network
-python3 scripts/repos.py --update        # explicit clean, fast-forward updates
+bash scripts/repos.sh                 # clone missing repos; preserve existing trees
+bash scripts/repos.sh --status        # local metadata only; no network
+bash scripts/repos.sh --update        # explicit clean, fast-forward updates
 ./scripts/check.sh                      # local offline workspace checks
 ```
 
-Existing checkouts stay at the root and are ignored by Git. The manifest records their configured origins. `iac-bootc` has been reinitialized with independent history and origin `git@github.com:meyersa/iac-bootc.git`; its working files are preserved for review, not accepted as the new design. It remains outside automatic clone/update management until its GitHub remote is published. See the [replacement decision](docs/decisions/0002-replace-infrastructure.md). Application source `app-ivt-py` maps to `meyersa/ip` and is included as inventory context. Neither a folder name nor a local branch proves what production runs.
+Existing checkouts stay at the root and are ignored by Git. The manifest uses HTTPS clone URLs. `iac-bootc` was reinitialized with independent history. Its working files were preserved for review. Its published GitHub repository is included in automatic checkout management. See the [replacement decision](docs/decisions/0002-replace-infrastructure.md). Application source `app-ivt-py` maps to `meyersa/ip` and is included as inventory context. Neither a folder name nor a local branch proves what production runs.
 
 Workspace validation runs locally through `scripts/check.sh`. This organizing repository has no GitHub Actions workflow or container build environment. Infrastructure execution belongs in the downstream implementation repositories and runs through GitHub Actions. A DevContainer can be added under `.devcontainer/` if a concrete need emerges; none is configured. GitHub repository creation and remote configuration remain to be established.
